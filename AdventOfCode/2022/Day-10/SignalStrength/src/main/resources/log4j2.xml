@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="DEBUG">
+
+        <Appenders>
+
+            <RollingFile name="RollingFile"
+                         fileName="logs/SignalStrengthCalculator.json"
+                         filePattern="logs/app-%d{yyyy-MM-dd}-%i.json.gz">
+
+                <JsonTemplateLayout eventTemplateUri="classpath:json-event-template.json"/>
+
+                <Policies>
+                    <!-- Roll every day -->
+                    <TimeBasedTriggeringPolicy interval="1"/>
+
+                    <!-- Also roll when file exceeds 10 MB -->
+                    <SizeBasedTriggeringPolicy size="10 MB"/>
+                </Policies>
+
+                <!-- Keep max 30 rolled files -->
+                <DefaultRolloverStrategy max="30"/>
+
+            </RollingFile>
+
+        </Appenders>
+
+        <Loggers>
+            <Root level="debug">
+                <AppenderRef ref="RollingFile"/>
+            </Root>
+        </Loggers>
+
+</Configuration>
