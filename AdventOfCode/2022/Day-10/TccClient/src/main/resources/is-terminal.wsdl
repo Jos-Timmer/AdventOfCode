@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+	xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://namespaces.eac-pki.nl/IS-Service/v3"
+	xmlns:tns="http://namespaces.eac-pki.nl/IS-Service/v3"
+	xmlns:def_v3_0="http://namespaces.eac-pki.nl/IS-Schema/v3_0">
+	<types>
+		<xsd:schema>
+			<xsd:import namespace="http://namespaces.eac-pki.nl/IS-Schema/v3_0"
+				schemaLocation="is-terminal.xsd" />
+		</xsd:schema>
+	</types>
+
+	<message name="GetMasterList_Req">
+		<part name="GetMasterList_Req" element="def_v3_0:GetMasterList_Req" />
+	</message>
+	<message name="GetMasterList_Res">
+		<part name="GetMasterList_Res" element="def_v3_0:GetMasterList_Res" />
+	</message>
+
+	<message name="GetSCertificates_Req">
+		<part name="GetSCertificates_Req" element="def_v3_0:GetSCertificates_Req" />
+	</message>
+	<message name="GetSCertificates_Res">
+		<part name="GetSCertificates_Res" element="def_v3_0:GetSCertificates_Res" />
+	</message>
+
+	<message name="GetDefectList_Req">
+		<part name="GetDefectList_Req" element="def_v3_0:GetDefectList_Req" />
+	</message>
+	<message name="GetDefectList_Res">
+		<part name="GetDefectList_Res" element="def_v3_0:GetDefectList_Res" />
+	</message>
+
+	<message name="GetSCRLs_Req">
+		<part name="GetSCRLs_Req" element="def_v3_0:GetSCRLs_Req" />
+	</message>
+	<message name="GetSCRLs_Res">
+		<part name="GetSCRLs_Res" element="def_v3_0:GetSCRLs_Res" />
+	</message>
+
+	<message name="GetCertificateChain_Req">
+		<part name="GetCertificateChain_Req" element="def_v3_0:GetCertificateChain_Req" />
+	</message>
+	<message name="GetCertificateChain_Res">
+		<part name="GetCertificateChain_Res" element="def_v3_0:GetCertificateChain_Res" />
+	</message>
+
+	<message name="GetTASignature_Req">
+		<part name="GetTASignature_Req" element="def_v3_0:GetTASignature_Req" />
+	</message>
+	<message name="GetTASignature_Res">
+		<part name="GetTASignature_Res" element="def_v3_0:GetTASignature_Res" />
+	</message>
+
+	<message name="SendSODFile_Req">
+		<part name="SendSODFile_Req" element="def_v3_0:SendSODFile_Req" />
+	</message>
+	<message name="SendSODFile_Res">
+		<part name="SendSODFile_Res" element="def_v3_0:SendSODFile_Res" />
+	</message>
+        
+	<portType name="IS-Terminal-ProtocolType_v3_0">
+		<operation name="GetMasterList">
+			<input message="tns:GetMasterList_Req" />
+			<output message="tns:GetMasterList_Res" />
+		</operation>
+		<operation name="GetSCertificates">
+			<input message="tns:GetSCertificates_Req" />
+			<output message="tns:GetSCertificates_Res" />
+		</operation>
+		<operation name="GetDefectList">
+			<input message="tns:GetDefectList_Req" />
+			<output message="tns:GetDefectList_Res" />
+		</operation>
+		<operation name="GetSCRLs">
+			<input message="tns:GetSCRLs_Req" />
+			<output message="tns:GetSCRLs_Res" />
+		</operation>
+		<operation name="GetCertificateChain">
+			<input message="tns:GetCertificateChain_Req" />
+			<output message="tns:GetCertificateChain_Res" />
+		</operation>
+		<operation name="GetTASignature">
+			<input message="tns:GetTASignature_Req" />
+			<output message="tns:GetTASignature_Res" />
+		</operation>
+                <operation name="SendSODFile">
+			<input message="tns:SendSODFile_Req" />
+			<output message="tns:SendSODFile_Res" />
+		</operation>
+	</portType>
+
+	<binding name="IS-Terminal_v3_0" type="tns:IS-Terminal-ProtocolType_v3_0">
+		<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http" />
+		<operation name="GetMasterList">
+			<soap:operation soapAction="GetMasterList" />
+			<input>
+				<soap:body use="literal" />
+			</input>
+			<output>
+				<soap:body use="literal" />
+			</output>
+		</operation>
+		<operation name="GetSCertificates">
+			<soap:operation soapAction="GetSCertificates" />
+			<input>
+				<soap:body use="literal" />
+			</input>
+			<output>
+				<soap:body use="literal" />
+			</output>
+		</operation>
+		<operation name="GetDefectList">
+			<soap:operation soapAction="GetDefectList" />
+			<input>
+				<soap:body use="literal" />
+			</input>
+			<output>
+				<soap:body use="literal" />
+			</output>
+		</operation>
+		<operation name="GetSCRLs">
+			<soap:operation soapAction="GetSCRLs" />
+			<input>
+				<soap:body use="literal" />
+			</input>
+			<output>
+				<soap:body use="literal" />
+			</output>
+		</operation>
+		<operation name="GetCertificateChain">
+			<soap:operation soapAction="GetCertificateChain" />
+			<input>
+				<soap:body use="literal" />
+			</input>
+			<output>
+				<soap:body use="literal" />
+			</output>
+		</operation>
+		<operation name="GetTASignature">
+			<soap:operation soapAction="GetTASignature" />
+			<input>
+				<soap:body use="literal" />
+			</input>
+			<output>
+				<soap:body use="literal" />
+			</output>
+		</operation>
+    		<operation name="SendSODFile">
+			<soap:operation soapAction="SendSODFile" />
+			<input>
+				<soap:body use="literal" />
+			</input>
+			<output>
+				<soap:body use="literal" />
+			</output>
+		</operation>                
+	</binding>
+
+	<service name="IS-Terminal-Service_v3_0">
+		<port name="IS-Terminal-ServicePort" binding="tns:IS-Terminal_v3_0">
+			<soap:address location="http://is/terminal" />
+		</port>
+	</service>
+</definitions>

@@ -1,25 +1,4 @@
 {
-  "additional": {
-    "$resolver": "mdc"
-  },
-  "exception": {
-    "exception_class": {
-      "$resolver": "exception",
-      "field": "className"
-    },
-    "exception_message": {
-      "$resolver": "exception",
-      "field": "message",
-      "stringified": true
-    },
-    "stacktrace": {
-      "$resolver": "exception",
-      "field": "stackTrace",
-      "stackTrace": {
-        "stringified": true
-      }
-    }
-  },
   "line_number": {
     "$resolver": "source",
     "field": "lineNumber"
@@ -27,15 +6,6 @@
   "class": {
     "$resolver": "source",
     "field": "className"
-  },
-  "source_host": "${hostName}",
-  "message": {
-    "$resolver": "message",
-    "stringified": true
-  },
-  "thread_name": {
-    "$resolver": "thread",
-    "field": "name"
   },
   "@timestamp": {
     "$resolver": "pattern",
@@ -45,6 +15,35 @@
     "$resolver": "level",
     "field": "name"
   },
+  "thread_name": {
+    "$resolver": "thread",
+    "field": "name"
+  },
+  "logger_name": {
+    "$resolver": "logger",
+    "field": "name"
+  },
+  "exception": {
+    "exception_class": {
+      "$resolver": "exception",
+      "field": "className"
+    },
+    "exception_message": {
+      "$resolver": "exception",
+      "field": "message"
+    },
+    "stacktrace": {
+      "$resolver": "exception",
+      "field": "stackTrace",
+      "stackTrace": {
+        "stringified": true
+      }
+    }
+  },
+  "fields": {
+    "$resolver": "map",
+    "flatten": true
+  },
   "file": {
     "$resolver": "source",
     "field": "fileName"
@@ -52,9 +51,5 @@
   "method": {
     "$resolver": "source",
     "field": "methodName"
-  },
-  "logger_name": {
-    "$resolver": "logger",
-    "field": "name"
   }
 }

@@ -3,6 +3,8 @@ package nl.timmer.jos.aoc;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.ThreadContext;
+import org.apache.logging.log4j.message.MapMessage;
+import org.apache.logging.log4j.message.StructuredDataMessage;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
@@ -28,7 +30,10 @@ public class SignalStrengthCalculator
 
     public void nope() {
 
-        logger.debug("Nope instruction");
+        MapMessage msg = new MapMessage();
+        msg.put("message", "Nope instruction");
+
+        logger.debug(msg);
         addCycle();
     }
 
@@ -45,12 +50,11 @@ public class SignalStrengthCalculator
 
     public void addX(long i) {
 
-        ThreadContext.put("X", String.valueOf(i));
-        try {
-            logger.info("addX instruction");
-        } finally {
-            ThreadContext.remove("X");
-        }
+        MapMessage msg = new MapMessage();
+        msg.put("message", "addX instruction");
+        msg.put("X", String.valueOf(i));
+
+        logger.info(msg);
 
         addCycle();
         addCycle(i);
@@ -93,23 +97,33 @@ public class SignalStrengthCalculator
 
         while (index <= calculator.cycles.size()) {
 
-            Cycle cycle = calculator.getCycles().get(index - 1);
-            ThreadContext.put("Index", String.valueOf(index));
-            ThreadContext.put("Cycle", String.valueOf(cycle.x()));
-            ThreadContext.put("X", String.valueOf(cycle.cycle()));
-            ThreadContext.put("CycleStrength", String.valueOf(cycle.getStrength()));
             try {
-                logger.info("Cycle strength info");
-            } finally {
-                ThreadContext.remove("Index");
-                ThreadContext.remove("Cycle");
-                ThreadContext.remove("X");
-                ThreadContext.remove("CycleStrength");
+                if (index == 100) {
+                    throw new IllegalArgumentException("Rotten index");
+                }
+
+                Cycle cycle = calculator.getCycles().get(index - 1);
+
+                MapMessage msg = new MapMessage();
+                msg.put("message", "Cycle strength info");
+                msg.put("Index", String.valueOf(index));
+                msg.put("X", String.valueOf(cycle.cycle()));
+                msg.put("CycleStrength", String.valueOf(cycle.getStrength()));
+
+                logger.info(msg);
+
+                signalStrength += cycle.getStrength();
+                index += 40;
+            } catch (IllegalArgumentException e) {
+                index += 40;
+                MapMessage msg = new MapMessage();
+//                msg.put("message", "Index 100 failed pitiful!!!");
+                logger.error(msg, e);
             }
-            signalStrength += cycle.getStrength();
-            index += 40;
         }
 
-        logger.info("The signal strength = " + signalStrength);
+        MapMessage msg = new MapMessage();
+        msg.put("message", "The signal strength = " + signalStrength);
+        logger.info(msg);
     }
 }

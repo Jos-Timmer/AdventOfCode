@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	xmlns:tns="http://namespaces.eac-pki.nl/IS-Schema/v3_0"
+	targetNamespace="http://namespaces.eac-pki.nl/IS-Schema/v3_0">
+
+    <element name="SODFileDataSeq" >
+        <complexType>
+            <sequence>
+                   <element name="sodFileData" minOccurs="0" maxOccurs="unbounded">
+                        <complexType >
+                            <sequence>
+                                <element name="sodFileContent" type="base64Binary" minOccurs="1" maxOccurs="1" />
+                                <element name="sodTimeStamp" type="dateTime"  minOccurs="1" maxOccurs="1" />
+                                <element name="sodTerminalName" type="string"  minOccurs="0" maxOccurs="1" />
+                            </sequence>
+                    </complexType>
+                </element>
+            </sequence>
+        </complexType>
+    </element>
+    
+    <element name="terminalName" type="string" />
+    <element name="hashTBS" type="base64Binary" />
+    <element name="keyCHR" type="string" />
+    <element name="trustpoint" type="string" />
+    <element name="signature" type="base64Binary" />
+    <element name="masterList" type="base64Binary" />
+    <element name="defectList" type="base64Binary" />
+    <element name="certificateSeq">
+        <complexType>
+            <sequence>
+                <element name="certificate" type="base64Binary" maxOccurs="unbounded" />
+            </sequence>
+        </complexType>
+    </element>
+    <element name="CRLSeq">
+        <complexType>
+            <sequence>
+                <element name="CRL" type="base64Binary" maxOccurs="unbounded" />
+            </sequence>
+        </complexType>
+    </element>
+
+	<!-- Request/Response Elements -->
+    <element name="GetMasterList_Req" />
+    <element name="GetMasterList_Res">
+        <complexType>
+            <sequence>
+                <element name="Result">
+                    <complexType>
+                        <sequence>
+                            <element ref="tns:masterList" minOccurs="0" />
+                            <element name="returnCode">
+                                <simpleType>
+                                    <restriction base="string">
+                                        <enumeration value="ok_list_available" />
+                                        <enumeration value="failure_list_not_available" />
+                                        <enumeration value="failure_internal_error" />
+                                        <enumeration value="failure_function_disabled" />
+                                        <enumeration value="failure_access_denied" />
+                                    </restriction>
+                                </simpleType>
+                            </element>
+                        </sequence>
+                    </complexType>
+                </element>
+            </sequence>
+        </complexType>
+    </element>
+
+    <element name="GetSCertificates_Req" />
+    <element name="GetSCertificates_Res">
+        <complexType>
+            <sequence>
+                <element name="Result">
+                    <complexType>
+                        <sequence>
+                            <element ref="tns:certificateSeq" minOccurs="0" />
+                            <element name="returnCode">
+                                <simpleType>
+                                    <restriction base="string">
+                                        <enumeration value="ok_certs_available" />
+                                        <enumeration value="failure_no_certs_available" />
+                                        <enumeration value="failure_internal_error" />
+                                        <enumeration value="failure_function_disabled" />
+                                        <enumeration value="failure_access_denied" />
+                                    </restriction>
+                                </simpleType>
+                            </element>
+                        </sequence>
+                    </complexType>
+                </element>
+            </sequence>
+        </complexType>
+    </element>
+
+    <element name="GetDefectList_Req" />
+    <element name="GetDefectList_Res">
+        <complexType>
+            <sequence>
+                <element name="Result">
+                    <complexType>
+                        <sequence>
+                            <element ref="tns:defectList" minOccurs="0" />
+                            <element name="returnCode">
+                                <simpleType>
+                                    <restriction base="string">
+                                        <enumeration value="ok_list_available" />
+                                        <enumeration value="failure_list_not_available" />
+                                        <enumeration value="failure_internal_error" />
+                                        <enumeration value="failure_function_disabled" />
+                                        <enumeration value="failure_access_denied" />
+                                    </restriction>
+                                </simpleType>
+                            </element>
+                        </sequence>
+                    </complexType>
+                </element>
+            </sequence>
+        </complexType>
+    </element>
+
+    <element name="GetSCRLs_Req" />
+    <element name="GetSCRLs_Res">
+        <complexType>
+            <sequence>
+                <element name="Result">
+                    <complexType>
+                        <sequence>
+                            <element ref="tns:CRLSeq" minOccurs="0" />
+                            <element name="returnCode">
+                                <simpleType>
+                                    <restriction base="string">
+                                        <enumeration value="ok_crls_available" />
+                                        <enumeration value="failure_no_crls_available" />
+                                        <enumeration value="failure_internal_error" />
+                                        <enumeration value="failure_function_disabled" />
+                                        <enumeration value="failure_access_denied" />
+                                    </restriction>
+                                </simpleType>
+                            </element>
+                        </sequence>
+                    </complexType>
+                </element>
+            </sequence>
+        </complexType>
+    </element>
+
+    <element name="GetCertificateChain_Req">
+        <complexType>
+            <sequence>
+                <element ref="tns:trustpoint" />
+            </sequence>
+        </complexType>
+    </element>
+    <element name="GetCertificateChain_Res">
+        <complexType>
+            <sequence>
+                <element name="Result">
+                    <complexType>
+                        <sequence>
+                            <element name="certificateSeq" minOccurs="0">
+                                <complexType>
+                                    <sequence>
+                                        <element name="certificate" type="base64Binary" minOccurs="2" maxOccurs="unbounded" />
+                                    </sequence>
+                                </complexType>
+                            </element>
+                            <element ref="tns:keyCHR" minOccurs="0" />
+                            <element name="returnCode">
+                                <simpleType>
+                                    <restriction base="string">
+                                        <enumeration value="ok_cert_available" />
+                                        <enumeration value="failure_CAR_unknown" />
+                                        <enumeration value="failure_internal_error" />
+                                        <enumeration value="failure_access_denied" />
+                                    </restriction>
+                                </simpleType>
+                            </element>
+                        </sequence>
+                    </complexType>
+                </element>
+            </sequence>
+        </complexType>
+    </element>
+
+    <element name="GetTASignature_Req">
+        <complexType>
+            <sequence>
+                <element ref="tns:hashTBS" />
+                <element ref="tns:keyCHR" />
+            </sequence>
+        </complexType>
+    </element>
+    <element name="GetTASignature_Res">
+        <complexType>
+            <sequence>
+                <element name="Result">
+                    <complexType>
+                        <sequence>
+                            <element ref="tns:signature" minOccurs="0" />
+                            <element name="returnCode">
+                                <simpleType>
+                                    <restriction base="string">
+                                        <enumeration value="ok_signature_available" />
+                                        <enumeration value="failure_CHR_unknown" />
+                                        <enumeration value="failure_internal_error" />
+                                        <enumeration value="failure_access_denied" />
+                                    </restriction>
+                                </simpleType>
+                            </element>
+                        </sequence>
+                    </complexType>
+                </element>
+            </sequence>
+        </complexType>
+    </element>
+    <element name="SendSODFile_Req">
+        <complexType>
+            <sequence>
+                <element ref="tns:SODFileDataSeq" />
+            </sequence>
+        </complexType>
+    </element>
+    <element name="SendSODFile_Res">
+        <complexType>
+            <sequence>
+                <element name="Result">
+                    <complexType>
+                        <sequence>
+                            <element name="returnCode">
+                                <simpleType>
+                                    <restriction base="string">
+                                        <enumeration value="ok_received_successfully" />
+                                        <enumeration value="failure_file_not_received" />
+                                        <enumeration value="failure_internal_error" />
+                                        <enumeration value="failure_invalid_timestamp" />
+                                        <enumeration value="failure_invalid_file" /> 
+                                        <enumeration value="failure_invalid_terminal" /> 
+                                        <enumeration value="failure_access_denied" /> 
+                                    </restriction>
+                                </simpleType>
+                            </element>
+                        </sequence>
+                    </complexType>
+                </element>
+            </sequence>
+        </complexType>
+    </element>
+</schema>
